@@ -190,7 +190,7 @@ to improve the ergonomics when working with machines and _XSystem_.
 
 ### `fromMachine`
 
-While state machine theoretically define behavior for actors, a state machine
+While state machines theoretically define behavior for actors, a state machine
 definition is currently not compatible with the `Behavior` interface in
 _XState_. Therefore, a machine can not simply be wrapped by `withPubSub` other
 other HOB.
