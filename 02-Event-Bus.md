@@ -1,7 +1,7 @@
 The _XSystem_ package started with the search of a proper event bus
 implementation that fits well into _XState_-based actor systems.
 
-An event bus is an [publisher](./Event-Subscriptions.md) that proxies received
+An event bus is an [publisher](./01-Event-Subscriptions.md) that proxies received
 events to all interested subscribers. Therefore, in _XSystem_ an event bus is
 just an actor that is spawned from the provided event-bus behavior, which allows
 for the greatest flexibility when integrating an event bus in an actor system.
