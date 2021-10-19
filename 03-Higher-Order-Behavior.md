@@ -15,7 +15,7 @@ based on state snapshots and not event sourcing, similar to the corresponding
 [mobx-state-tree middleware](https://github.com/mobxjs/mobx-state-tree/blob/master/packages/mst-middlewares/README.md#timetraveller).
 
 Sending an `undo` or `redo` event without previous/future snapshots keeps the
-current state. Otherwise, `redo` transitions to the previous state and `redo`
+current state. Otherwise, `undo` transitions to the previous state and `redo`
 transitions to the next future state.
 
 When an event is send while the behavior is not on top of the history stack, the
