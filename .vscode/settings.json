@@ -1,0 +1,6 @@
+{
+  "editor.insertSpaces": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "prettier.useTabs": false,
+  "prettier.proseWrap": "always"
+}

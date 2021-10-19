@@ -33,35 +33,35 @@ import { createEventBus, EventBus, fromActor } from "xsystem";
 
 // Example events that might exist in an application
 type SignupEvent =
-	| { type: "signup.change_name"; name: string }
-	| { type: "signup.change_password"; password: string };
+  | { type: "signup.change_name"; name: string }
+  | { type: "signup.change_password"; password: string };
 
 type DashboardEvent =
-	| { type: "dashboard.toggle_advanced" }
-	| { type: "dashboard.usage.open" };
+  | { type: "dashboard.toggle_advanced" }
+  | { type: "dashboard.usage.open" };
 
 // Example event bus for events dispatched by a user.
 // An application can contain multiple busses for different topics.
 const userEventBus = spawnBehavior(
-	createEventBus<SignupEvent | DashboardEvent>()
+  createEventBus<SignupEvent | DashboardEvent>()
 );
 
 // Use the event bus in the codebase
 function createSignupMachine(bus: EventBus<SignupEvent>) {
-	return createMachine<{}, SignupEvent | { type: "abort" }>({
-		id: "signup",
-		// subscribe the machine to all signup events published by the bus
-		invoke: { src: fromActor(bus, ["signup.*"]) },
-		states: {
-			SomeState: {
-				on: {
-					"signup.change_name": { target: "SomeState" },
-					"signup.change_password": { target: "SomeState" },
-					abort: { target: "SomeState" }, // Non bus events work just fine
-				},
-			},
-		},
-	});
+  return createMachine<{}, SignupEvent | { type: "abort" }>({
+    id: "signup",
+    // subscribe the machine to all signup events published by the bus
+    invoke: { src: fromActor(bus, ["signup.*"]) },
+    states: {
+      SomeState: {
+        on: {
+          "signup.change_name": { target: "SomeState" },
+          "signup.change_password": { target: "SomeState" },
+          abort: { target: "SomeState" }, // Non bus events work just fine
+        },
+      },
+    },
+  });
 }
 
 // It is just XState after all. Use it like you would normally do.

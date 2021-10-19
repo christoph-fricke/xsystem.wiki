@@ -130,22 +130,22 @@ type PublishEvent = { type: "hello" } | { type: "world"; payload: number };
 type TriggerEvent = { type: "trigger" };
 
 function createPublisher(): WithPubSub<
-	PublishEvent,
-	Behavior<TriggerEvent, null>
+  PublishEvent,
+  Behavior<TriggerEvent, null>
 > {
-	return withPubSub((publish) => ({
-		initialState: null,
-		transition: (state, event) => {
-			if (is<TriggerEvent>("trigger", event)) {
-				// `publish` is fully typed and publishable events are inferred.
-				publish({ type: "hello" });
-			} else {
-				publish({ type: "world", payload: 42 });
-			}
+  return withPubSub((publish) => ({
+    initialState: null,
+    transition: (state, event) => {
+      if (is<TriggerEvent>("trigger", event)) {
+        // `publish` is fully typed and publishable events are inferred.
+        publish({ type: "hello" });
+      } else {
+        publish({ type: "world", payload: 42 });
+      }
 
-			return state;
-		},
-	}));
+      return state;
+    },
+  }));
 }
 
 // Correctly typed as: ActorRef<TriggerEvent | SubEvent<PublishEvent>, null>.
@@ -167,21 +167,21 @@ type PongEvent = { type: "pong" };
 type PingEvent = { type: "ping" };
 
 function createPingMachine(publish: Publish<PongEvent>) {
-	const publishAction = createPublishAction(publish);
+  const publishAction = createPublishAction(publish);
 
-	return createMachine<{}, PingEvent>({
-		id: "ping",
-		initial: "waiting",
-		states: {
-			waiting: {
-				on: {
-					ping: {
-						actions: [publishAction({ type: "pong" })],
-					},
-				},
-			},
-		},
-	});
+  return createMachine<{}, PingEvent>({
+    id: "ping",
+    initial: "waiting",
+    states: {
+      waiting: {
+        on: {
+          ping: {
+            actions: [publishAction({ type: "pong" })],
+          },
+        },
+      },
+    },
+  });
 }
 ```
 
@@ -210,9 +210,9 @@ import { Publish, fromMachine, withPubSub } from "xsystem";
 // Correctly typed as:
 // ActorRef<PingEvent | SubEvent<PongEvent>, State<{}, PingEvent, any, { value: any; context: {}; }>>
 const publisher = spawnBehavior(
-	withPubSub((p: Publish<PongEvent>) =>
-		fromMachine(createPingMachine(p), { devTools: true })
-	)
+  withPubSub((p: Publish<PongEvent>) =>
+    fromMachine(createPingMachine(p), { devTools: true })
+  )
 );
 ```
 
@@ -232,22 +232,22 @@ import { EventBus, fromActor } from "xsystem";
 type BusEvent = { type: "hello" } | { type: "world"; payload: number };
 
 function createExampleMachine(bus: EventBus<BusEvent>) {
-	return createMachine<{}, { type: "world"; payload: number }>({
-		id: "signup",
-		// Subscribe the machine to the "word" event.
-		invoke: { id: "bus", src: fromActor(bus, ["world"]) },
-		states: {
-			SomeState: {
-				on: {
-					world: {
-						target: "SomeState",
-						// Events can be send to the subscribed actor through the invoked callback
-						// or by using the actor ref.
-						actions: [send({ type: "hello" }, { to: "bus" })],
-					},
-				},
-			},
-		},
-	});
+  return createMachine<{}, { type: "world"; payload: number }>({
+    id: "signup",
+    // Subscribe the machine to the "word" event.
+    invoke: { id: "bus", src: fromActor(bus, ["world"]) },
+    states: {
+      SomeState: {
+        on: {
+          world: {
+            target: "SomeState",
+            // Events can be send to the subscribed actor through the invoked callback
+            // or by using the actor ref.
+            actions: [send({ type: "hello" }, { to: "bus" })],
+          },
+        },
+      },
+    },
+  });
 }
 ```
