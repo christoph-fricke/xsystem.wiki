@@ -106,7 +106,7 @@ event to all interested subscribers.
 
 ### `withPubSub`
 
-This behavior has been abstract by the higher-order behavior (_HOB_)
+This behavior has been abstracted by the [higher-order behavior (_HOB_)](./03-Higher-Order-Behavior)
 `withPubSub`, which can be used to create a behavior for an actor with publish
 capabilities.
 
