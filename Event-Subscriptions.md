@@ -1,5 +1,3 @@
-## Motivation
-
 The actor definition in _XState_ enables actors to subscribe to emitted state of
 other actors via the `subscribe` method. This is commonly used to subscribe UI
 components to state updates of an actor such as an interpreted state machines.
