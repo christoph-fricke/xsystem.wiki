@@ -3,7 +3,7 @@ developing the package.
 
 ## `is`
 
-A type predicate that narrows an given event to a specific event based in the
+A type predicate that narrows a given event to a specific event based on the
 event type. It is most useful when defining a transition function for
 `Behavior`.
 
