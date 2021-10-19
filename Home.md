@@ -4,9 +4,10 @@ The library contains building blocks for _XState_-based actor systems and
 utilities for composing behavior and simplifying the creation of behavior.
 Explore this wiki to learn more about the available features:
 
-- Pub/Sub communication
-- Ready-to-use event bus
-- Higher-order behavior
+- [Pub/Sub communication](./01-Event-Subscriptions)
+- [Ready-to-use event bus](./02-Event-Bus)
+- [Higher-order behavior](./03-Higher-Order-Behavior)
+- [Utilities](./04-Utilities)
 
 ## Installation
 
