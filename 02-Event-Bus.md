@@ -1,10 +1,11 @@
 The _XSystem_ package started with the search of a proper event bus
 implementation that fits well into _XState_-based actor systems.
 
-An event bus is a [publisher](./01-Event-Subscriptions#publishing-events) that proxies received
-events to all interested subscribers. Therefore, in _XSystem_ an event bus is
-just an actor that is spawned from the provided event-bus behavior, which allows
-for the greatest flexibility when integrating an event bus in an actor system.
+An event bus is a [publisher](./01-Event-Subscriptions#publishing-events) that
+proxies received events to all interested subscribers. Therefore, in _XSystem_
+an event bus is just an actor that is spawned from the provided event-bus
+behavior, which allows for the greatest flexibility when integrating an event
+bus in an actor system.
 
 Furthermore, nothing prevents the usage of multiple event busses in an
 application. In fact, _XSystem_ encourages the use of multiple busses for
@@ -45,15 +46,20 @@ which defines the behavior for a spawned event-bus actor.
 proxied to subscribers.
 
 - **direct** (default): Only proxies to subscribers of that specific event bus.
-- **global-broadcast**: Uses a `BroadcastChannel` to distribute an event to all
-  event-bus actors that are spawned with the same ID for an origin, e.g.
-  synchronization across browser tabs.
+- **global-broadcast**: Uses a
+  [`BroadcastChannel`](https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API)
+  to distribute an event to all event-bus actors that are spawned with the same
+  ID for an origin, e.g. synchronization across browser tabs.
 - **broadcast**: Similar to _global-broadcast_ but limits the distribution to
   the same context, e.g. a single tab.
 
 A broadcast strategy may be used to simplify the communication between actors
 spawned in different WebWorkers. In workers, a bus can be spawned with the same
 actor id, which will synchronize bus events between the WebWorkers.
+
+In case the runtime does not support the `BroadcastChannel` API, it will
+fallback to the **direct** strategy with a no-operation polyfill for
+`BroadcastChannel`.
 
 ```typescript
 import { spawnBehavior } from "xstate/lib/behaviors";
