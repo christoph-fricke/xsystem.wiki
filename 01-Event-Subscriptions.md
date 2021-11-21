@@ -57,6 +57,10 @@ publisher.send(subscribe(subscriber, ["world"]));
 publisher.send(unsubscribe(subscriber));
 ```
 
+> HINT: Use the [`withSubscriptions`](./03-Higher-Order-Behavior#withSubscription)
+> higher-order behavior to automatically subscribe a spawned behavior to a
+> publisher for the lifecycle of the spawned behavior.
+
 ## Wildcards
 
 Subscribing to many individual events can become quite tedious quickly.
@@ -106,9 +110,9 @@ event to all interested subscribers.
 
 ### `withPubSub`
 
-This behavior has been abstracted by the [higher-order behavior (_HOB_)](./03-Higher-Order-Behavior)
-`withPubSub`, which can be used to create a behavior for an actor with publish
-capabilities.
+This behavior has been abstracted by the
+[higher-order behavior (_HOB_)](./03-Higher-Order-Behavior) `withPubSub`, which
+can be used to create a behavior for an actor with publish capabilities.
 
 The abstraction works with `Behavior` in particular and not machine definitions,
 as it is the smallest denominator to define a template for an actor. Not all

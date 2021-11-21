@@ -8,6 +8,48 @@ We have already seen the usage of this concept for publishing events with the
 HOB [`withPubSub`](./01-Event-Subscriptions#withpubsub). This page includes
 other HOBs that are provided as well.
 
+## `withSubscription`
+
+This HOB removes the boilerplate of manually subscribing and unsubscribing
+spawned behavior to publishers. In machines, the
+[`fromActor`](./01-Event-Subscriptions#fromActor) helper can be used to
+subscribe the machine for the lifecycle of an invoked service automatically.
+However, this is not available for pure behaviors. Instead, `withSubscription`
+can be used to subscribe for the lifecycle of the spawned behavior to the
+provided publisher.
+
+```typescript
+import { spawnBehavior } from "xstate/lib/behaviors";
+import { withSubscription, createEventBus, EventBus } from "xsystem";
+
+type BusEvent = { type: "hello" } | { type: "world" };
+
+function createCustomBehavior(bus: EventBus<BusEvent>) {
+  // Example of using `withSubscription` to subscribe automatically to
+  // published events of actors provided as factory arguments.
+  return withSubscription(
+    {
+      initialState: "Initial State",
+      transition: (state, e, ctx) => {
+        // Custom behavior logic...
+        return state;
+      },
+    },
+    bus,
+    ["hello"]
+  );
+}
+
+const bus = spawnBehavior(createEventBus<BusEvent>());
+const actor = spawnBehavior(createCustomBehavior(bus));
+```
+
+> This feature is not fully implemented because it is currently not possible to
+> define "onStop" behavior. Therefore, an actor is currently never unsubscribed
+> when stopped. See
+> [the relevant issue](https://github.com/christoph-fricke/xsystem/issues/3) for
+> more information.
+
 ## `withHistory`
 
 This HOB provides support for `undo` and `redo` events. The functionality is
