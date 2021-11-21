@@ -42,8 +42,8 @@ createExampleMachine(eventBus);
 The factory function `createEventBus` is used to create an event-bus behavior,
 which defines the behavior for a spawned event-bus actor.
 
-`createEventBus` supports multiple strategies that define how an event is
-proxied to subscribers.
+`createEventBus` supports multiple strategies that define how events are proxied
+to subscribers.
 
 - **direct** (default): Only proxies to subscribers of that specific event bus.
 - **global-broadcast**: Uses a
@@ -84,6 +84,32 @@ const globalBroadcastBus2 = spawnBehavior(
 // Same as above, but only broadcasts inside a its context (not between browser tabs).
 const broadcastBus = spawnBehavior(
   createEventBus<Events>({ strategy: "broadcast" }),
+  { id: "bus" }
+);
+```
+
+### Provide a custom polyfill for `BroadcastChannel`
+
+`createEventBus` uses a fallback to a _no-op_ channel when the native API is not
+present. To avoid this, a custom `BroadcastChannel` factory can be provided,
+which will be used to receive a `BroadcastChannel` instance when present. **This
+is a great way to bring your own polyfill.** If such factory is present in the
+event-bus options _(see example)_, it will take precedence over the native API
+and _no-op_ fallback. The `id` that is provided to the factory should be used as
+the channel name and equals the `id` that is given to the spawned actor.
+
+```typescript
+import { spawnBehavior } from "xstate/lib/behaviors";
+import { createEventBus } from "xsystem";
+import { BroadcastChannel } from "some-bc-polyfill-package";
+
+type Events = { type: "hello" } | { type: "world" };
+
+const broadcastBus = spawnBehavior(
+  createEventBus<Events>({
+    strategy: "broadcast",
+    channel: (id) => new BroadcastChannel(id),
+  }),
   { id: "bus" }
 );
 ```
