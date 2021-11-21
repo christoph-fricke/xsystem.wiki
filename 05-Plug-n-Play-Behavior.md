@@ -28,13 +28,17 @@ import { createWebSocket } from "xsystem";
 type Sendable = { type: "ping" };
 type Receivable = { type: "pong" };
 
-const actor = spawnBehavior(createWebSocket<Sendable, Receivable>());
+const actor = spawnBehavior(
+  createWebSocket<Sendable, Receivable>(() => new WebSocket("ws://url.local"))
+);
 
 // Use it like any other publisher actor. Subscribe etc. ... or send events on the connection
 actor.send({ type: "ping" });
 
 // With optional filter to discard non-matching events
 const actor2 = spawnBehavior(
-  createWebSocket<Sendable, Receivable>({ filter: (e) => e.type === "pong" })
+  createWebSocket<Sendable, Receivable>(() => new WebSocket("ws://url.local"), {
+    filter: (e) => e.type === "pong",
+  })
 );
 ```
