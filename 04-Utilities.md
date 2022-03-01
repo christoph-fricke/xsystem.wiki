@@ -41,6 +41,54 @@ type. However, it prevents _XState_ from correctly visualizing machines in
 because definitions are parsed statically. It works fine in the
 [Stately Visualizer](https://stately.ai/viz).
 
+### Connecting Actors with UIs (`createSendCall`)
+
+When we connect our user interface to actors, we have to handle UI events and
+convert and send them to corresponding actor.
+
+Inside components, code such as the following is not uncommon:
+
+```typescript
+import { useInterpret } from "@xstate/react";
+import { createEvent } from "xsystem";
+import { createActor } from "./actor";
+
+// Would properly be defined somewhere else. Displayed here for clarity.
+const event = createEvent("test.event", (data: string) => ({ data }));
+
+function Component() {
+  const actor = useInterpret(createActor);
+
+  const handleData = (data: string) => actor.send(event(data));
+
+  return <OtherComponent onData={handleData}>Button</OtherComponent>;
+}
+```
+
+Writing these event-handlers (`handleData`) over and over again becomes tedious.
+Especially, when they just proxy parameters the event-creator.
+
+Therefore, each event-creator contains a `createSendCall` function to create
+such event-handlers for a given `ActorRef`. This should help with reducing
+boilerplate and should avoid a lot of work when many event-handlers have to be
+created. The above code can be simplified to the following:
+
+```typescript
+import { useInterpret } from "@xstate/react";
+import { createEvent } from "xsystem";
+import { createActor } from "./actor";
+
+const event = createEvent("test.event", (data: string) => ({ data }));
+
+function Component() {
+  const actor = useInterpret(createActor);
+
+  const handleData = event.createSendCall(actor);
+
+  return <OtherComponent onData={handleData}>Button</OtherComponent>;
+}
+```
+
 ### `EventFrom`
 
 Helper type that extracts the event shape from an `EventCreator`. Extremely
