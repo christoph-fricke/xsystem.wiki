@@ -43,7 +43,7 @@ const actor2 = spawnBehavior(
 );
 ```
 
-## `createData``
+## `createData`
 
 Creates a behavior that stores some generic data in an actor's state. It acts a
 simple value store. The stored data can be updated with a `set` event or reset
