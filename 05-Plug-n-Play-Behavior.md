@@ -42,3 +42,47 @@ const actor2 = spawnBehavior(
   })
 );
 ```
+
+## `createData``
+
+Creates a behavior that stores some generic data in an actor's state. It acts a
+simple value store. The stored data can be updated with a `set` event or reset
+with a `reset` event. As with any actor state, the data can be accessed through
+`actor.getSnapshot()`.
+
+```typescript
+import { spawnBehavior } from "xstate/lib/behaviors";
+import { createData, set, reset } from "xsystem";
+
+// Create an actor containing the initial data as state.
+const store = spawnBehavior(createData("Hello World"));
+store.getSnapshot(); // => "Hello World"
+
+// Replace the stored data
+store.send(set("Hello Again"));
+store.getSnapshot(); // => "Hello Again"
+
+// Reset the stored data
+store.send(reset());
+store.getSnapshot(); // => "Hello World"
+```
+
+Furthermore, the behavior is able to process `update` events, which behave like
+`set` events with a small quirk. When the actor stores an object as data, the
+`update` event provides the possibility for partial updates. New partial data
+send with an `update` event are shallow merged with the current state.
+
+```typescript
+import { spawnBehavior } from "xstate/lib/behaviors";
+import { createData, update } from "xsystem";
+
+// Create an actor containing the initial data as state.
+const store = spawnBehavior(
+  createData({ id: 42, name: "dryer", manufacturer: "A company" })
+);
+store.getSnapshot(); // => { id: 42, name: "dryer", manufacturer: "A company" }
+
+// Partially update the name of the stored product
+store.send(update({ name: "dishwasher" }));
+store.getSnapshot(); // => { id: 42, name: "dishwasher", manufacturer: "A company" }
+```
